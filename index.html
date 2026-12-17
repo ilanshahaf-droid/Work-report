@@ -1179,7 +1179,7 @@ $("#forgot").onclick=async()=>{ const email=$("#email").value.trim(); if(!email)
 $("#setPass").onclick=async()=>{ const {error}=await cloud.sb.auth.updateUser({password:$("#newPass").value});
   if(error) return setStatus("#authStatus",authErr(error),"err");
   setStatus("#authStatus","הסיסמה עודכנה.","ok"); const {data}=await cloud.sb.auth.getUser(); if(data&&data.user) onLogin(data.user); };
-$("#logout").onclick=()=>cloud.sb.auth.signOut();
+$("#logout").onclick=()=>cloud.sb.auth.signOut({ scope: 'local' });
 
 /* profile: name, ID, signature */
 async function cloudPullProfile(){
